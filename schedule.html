@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Printer 1 Scheduling</title>
+  <link rel="stylesheet" href="../../style.css">
+
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+
+  <style>
+    .content a {
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: underline;
+    }
+
+    /* Conflict modal */
+    #conflictModal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    #conflictModal .modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      width: 300px;
+    }
+
+    #conflictModal button {
+      margin: 5px;
+      padding: 5px 15px;
+    }
+
+    /* Login modal styling */
+    #loginModal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    #loginModal .modal-content {
+      background: #fff;
+      padding: 25px 20px;
+      border-radius: 12px;
+      width: 320px;
+      max-width: 90%;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    #loginModal #loginMessage {
+      font-size: 16px;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    #loginModal input[type="text"] {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    #loginModal button {
+      font-family: Tahoma, sans-serif;
+      font-size: 12px;
+      padding: 4px 12px;
+      margin: 6px 4px;
+      border: 2px outset #c0c0c0;
+      background-color: #e0e0e0;
+      color: black;
+      cursor: pointer;
+      box-shadow: inset 1px 1px 0 #fff;
+      transition: background 0.1s, border 0.1s;
+    }
+
+    #loginModal button:hover {
+      background-color: #d4d0c8;
+    }
+
+    #loginModal button:active {
+      border: 2px inset #c0c0c0;
+      background-color: #c0c0c0;
+    }
+
+
+
+
+    #guestNameFields {
+      display: none;
+    }
+
+    @media (max-width: 400px) {
+      #loginModal .modal-content {
+        width: 90%;
+        padding: 20px;
+      }
+
+      #loginModal input[type="text"] {
+        font-size: 13px;
+      }
+
+      #loginModal button {
+        font-size: 13px;
+        padding: 8px 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+
+
+  <div class="window schedule-window">
+    <div class="title-bar">
+      <div class="title-bar-text">Printer 1 Calendar</div>
+      <div class="title-bar-controls">
+        <button aria-label="Minimize"></button>
+        <button aria-label="Maximize"></button>
+        <button aria-label="Close"></button>
+      </div>
+    </div>
+
+
+    <div class="content">
+      <div id="userBar" class="user-bar" style="display: none;">
+        <span class="role-label" id="userRole"></span>
+        <span id="userName"></span>
+      </div>
+
+      <p>Below is the scheduling calendar for <strong>Printer 1</strong>. Select a time range to book.</p>
+
+
+      <div id="calendar" data-printer-id="printer_1"></div>
+      <a href="index.html">← Back to Printer 1 Home</a>
+    </div>
+  </div>
+
+
+
+
+  <!-- Conflict modal -->
+  <div id="conflictModal">
+    <div class="modal-content">
+      <p id="modalMessage">This spot conflicts with another booking!</p>
+      <button id="keepButton">Keep</button>
+      <button id="cancelButton">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="loginModal">
+    <div class="modal-content">
+      <div id="loginMessage">Enter your ID number:</div>
+      <input type="text" id="userIdInput" />
+      <div id="guestNameFields">
+        <input type="text" id="guestFirstName" placeholder="First Name" />
+        <input type="text" id="guestLastName" placeholder="Last Name" />
+      </div>
+      <!-- Admin booking field -->
+      <div id="adminBookingFields" style="display: none; margin-top: 10px;">
+        <label for="adminStudentId">Book for Student ID:</label>
+        <input type="text" id="adminStudentId" placeholder="Student ID">
+      </div>
+      <div style="margin-top:15px;">
+        <button id="loginBtn">Log In</button>
+        <button id="guestBtn">Log in as Guest</button>
+        <button id="tryAgainBtn">Try Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/calendar.js"></script>
+</body>
+
+</html>

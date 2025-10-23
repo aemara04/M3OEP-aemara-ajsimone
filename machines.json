@@ -1,0 +1,23 @@
+[
+  {
+    "id": "printer_1",
+    "name": "Bambu X1 Carbon 1",
+    "description": "Multi-color capable FDM 3D Printer",
+    "folder": "printer_1",
+    "calendarId": "your_calendar_id_here_1"
+  },
+  {
+    "id": "printer_3",
+    "name": "Bambu X1 Carbon 1",
+    "description": "Multi-color capable FDM 3D Printer",
+    "folder": "printer_1",
+    "calendarId": "your_calendar_id_here_2"
+  },
+  {
+    "id": "printer_2",
+    "name": "Bambu X1 Carbon 1",
+    "description": "Multi-color capable FDM 3D Printer",
+    "folder": "printer_1",
+    "calendarId": "your_calendar_id_here_3"
+  }
+]

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Printer 1 – Fab Lab Machine Portal</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="icon" href="../../images/favicon.ico">
+  <style>
+    .machine-info {
+      padding: 20px;
+      text-align: left;
+    }
+
+    .machine-info img {
+      max-width: 80%;
+      height: auto;
+      margin: 20px auto;
+      display: block;
+      border: 2px solid #c0c0c0;
+      box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .machine-info h2 {
+      font-size: 1.6em;
+      color: #0a246a;
+      margin-top: 10px;
+    }
+
+    .machine-specs {
+      margin: 20px auto;
+      width: 80%;
+      background: #f5f5f5;
+      border: 2px outset #c0c0c0;
+      padding: 15px;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .ok-button {
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: none;
+      background-color: #e0e0e0;
+      padding: 6px 14px;
+      border: 2px outset #c0c0c0;
+      color: black;
+      font-family: Tahoma;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .ok-button:hover {
+      background-color: #d4d0c8;
+    }
+
+    .machine-info img {
+      display: block;
+      margin: 0 auto;
+      /* centers the image horizontally */
+      max-width: 80%;
+      /* scales down image to fit within card */
+      height: auto;
+      /* keeps correct proportions */
+      object-fit: contain;
+      /* ensures full image fits inside */
+    }
+  </style>
+
+</head>
+
+<body>
+  <div class="window">
+    <div class="title-bar">
+      <span class="title">Fab Lab Machine Portal</span>
+    </div>
+
+    <div class="content machine-info">
+      <h1>Bambu Lab X1 Carbon</h1>
+      <img src="../../images/bambuX1C.png" alt="${machine.name}">
+
+      <div class="machine-specs">
+        <p><strong>Description:</strong> This is all bullshit and needs to be changed b4 deployment</p>
+        <p><strong>Bed Size:</strong> 256 × 256 × 256 mm</p>
+        <p><strong>Materials Supported:</strong> PLA, PETG, ABS, Carbon Fiber, Wood Fill</p>
+        <p><strong>Software:</strong> Bambu Studio (Cura compatible)</p>
+        <p><strong>Connection:</strong> Wi-Fi / USB / SD Card</p>
+        <p><strong>Notes:</strong> Ensure print bed is level before each print. Use PLA+ for best results.</p>
+      </div>
+
+      <a href="index.html" class="ok-button">← Back to Machine Overview</a>
+      <a href="schedule.html" class="ok-button">View Schedule</a>
+    </div>
+  </div>
+</body>
+
+</html>
